@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cafe Sales Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div>
+        <h1>Cafe Sales Dashboard</h1>
+        <p class="sub">2023 · <span id="total-rows"></span> transactions · built from the cleaned data of Task 1</p>
+      </div>
+      <div class="actions"><button id="reset" class="ghost">Reset filters</button><button id="dl">Download CSV</button></div>
+    </header>
+
+    <section class="filters" aria-label="Filters">
+      <label>From<input type="date" id="from" min="2023-01-01" max="2023-12-31" value="2023-01-01"></label>
+      <label>To<input type="date" id="to" min="2023-01-01" max="2023-12-31" value="2023-12-31"></label>
+      <label>Location<select id="loc"></select></label>
+      <label>Payment method<select id="pay"></select></label>
+      <div class="chips-wrap"><span>Item</span><div id="chips" class="chips"></div></div>
+    </section>
+
+    <section id="kpis" class="kpis" aria-live="polite"></section>
+
+    <section class="grid">
+      <article class="card wide"><h2>Revenue by item <small>click a bar to filter</small></h2><div id="c-item"></div></article>
+      <article class="card"><h2>Key findings</h2>
+        <ul class="finds">
+          <li><b>Price drives revenue.</b> Coffee has the most orders but only 8.8% of revenue; Salad has 21.4%.</li>
+          <li><b>Three items carry half</b> of revenue: Salad, Sandwich and Smoothie (51.8%).</li>
+          <li><b>No seasonality.</b> Average daily revenue stays within $222 to $245 every month.</li>
+          <li><b>Balanced channels.</b> In-store 50.6%, takeaway 49.4%; payment methods about one third each.</li>
+          <li><b>No anomalies</b> in order values ($1 to $25).</li>
+        </ul>
+        <p id="quality" class="note"></p>
+      </article>
+      <article class="card wide"><h2>Average daily revenue by month</h2><div id="c-month"></div></article>
+      <article class="card"><h2>Average daily revenue by weekday</h2><div id="c-day"></div></article>
+      <article class="card"><h2>Revenue by location <small>click to filter</small></h2><div id="c-loc"></div></article>
+      <article class="card"><h2>Revenue by payment method <small>click to filter</small></h2><div id="c-pay"></div></article>
+      <article class="card"><h2>Orders by order value</h2><div id="c-val"></div></article>
+    </section>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
